@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-DocConsolidator - Convert and merge Word & PDF documents into a single Markdown file
+DocConsolidator - Convert and merge Word & PDF documents into a single Markdown file.
 """
 
 import os
-import sys
 import threading
 from pathlib import Path
 import tkinter as tk
@@ -115,7 +114,6 @@ def consolidate(source_folder: str, output_path: str, log_fn, done_fn):
             done_fn(False)
             return
 
-        # Separate supported files from unsupported (.doc) entries
         files = []
         unsupported = []
         for item in raw:
@@ -125,8 +123,11 @@ def consolidate(source_folder: str, output_path: str, log_fn, done_fn):
                 files.append(item)
 
         total = len(files)
-        log_fn(f"Found {total} supported file(s)" +
-               (f", {len(unsupported)} skipped (.doc)" if unsupported else "") + "\n")
+        log_fn(
+            f"Found {total} supported file(s)"
+            + (f", {len(unsupported)} skipped (.doc)" if unsupported else "")
+            + "\n"
+        )
 
         sections = [
             f"# Consolidated Document\n\n"
@@ -199,11 +200,9 @@ class App(tk.Tk):
         self._build_ui()
         self.after(100, self._check_deps)
 
-    # ------------------------------------------------------------------
     def _build_ui(self):
         PADX, PADY = 12, 6
 
-        # ---- Source folder row ----
         tk.Label(self, text="Source Folder:", bg="#f0f0f0", anchor="w").pack(
             fill="x", padx=PADX, pady=(PADY * 2, 2)
         )
@@ -213,11 +212,10 @@ class App(tk.Tk):
         tk.Entry(src_row, textvariable=self.src_var, font=("Consolas", 9)).pack(
             side="left", fill="x", expand=True
         )
-        tk.Button(
-            src_row, text="Browse…", command=self._browse_src, width=9
-        ).pack(side="right", padx=(6, 0))
+        tk.Button(src_row, text="Browse…", command=self._browse_src, width=9).pack(
+            side="right", padx=(6, 0)
+        )
 
-        # ---- Output file row ----
         tk.Label(self, text="Output File (.md):", bg="#f0f0f0", anchor="w").pack(
             fill="x", padx=PADX, pady=(PADY, 2)
         )
@@ -227,11 +225,10 @@ class App(tk.Tk):
         tk.Entry(out_row, textvariable=self.out_var, font=("Consolas", 9)).pack(
             side="left", fill="x", expand=True
         )
-        tk.Button(
-            out_row, text="Browse…", command=self._browse_out, width=9
-        ).pack(side="right", padx=(6, 0))
+        tk.Button(out_row, text="Browse…", command=self._browse_out, width=9).pack(
+            side="right", padx=(6, 0)
+        )
 
-        # ---- Run button ----
         self.run_btn = tk.Button(
             self,
             text="Convert & Consolidate",
@@ -247,11 +244,9 @@ class App(tk.Tk):
         )
         self.run_btn.pack(fill="x", padx=PADX, pady=PADY * 2)
 
-        # ---- Progress bar ----
         self.progress = ttk.Progressbar(self, mode="indeterminate", length=200)
         self.progress.pack(fill="x", padx=PADX)
 
-        # ---- Log area ----
         tk.Label(self, text="Log:", bg="#f0f0f0", anchor="w").pack(
             fill="x", padx=PADX, pady=(PADY, 2)
         )
@@ -266,7 +261,6 @@ class App(tk.Tk):
         )
         self.log.pack(fill="both", expand=True, padx=PADX, pady=(0, PADX))
 
-    # ------------------------------------------------------------------
     def _check_deps(self):
         missing = []
         try:
@@ -286,9 +280,7 @@ class App(tk.Tk):
                 + "Then restart the app."
             )
             messagebox.showwarning("Missing Libraries", msg)
-            self._append_log("WARNING: " + msg.replace("\n\n", " | "))
 
-    # ------------------------------------------------------------------
     def _browse_src(self):
         folder = filedialog.askdirectory(title="Select Source Folder")
         if not folder:
@@ -311,7 +303,6 @@ class App(tk.Tk):
         if path:
             self.out_var.set(path)
 
-    # ------------------------------------------------------------------
     def _append_log(self, msg: str):
         self.log.config(state="normal")
         self.log.insert("end", msg + "\n")
@@ -329,7 +320,6 @@ class App(tk.Tk):
             messagebox.showerror("Error", "Please specify an output file path.")
             return
 
-        # Clear log and disable button
         self.log.config(state="normal")
         self.log.delete("1.0", "end")
         self.log.config(state="disabled")
@@ -366,5 +356,9 @@ class App(tk.Tk):
 
 # ---------------------------------------------------------------------------
 
-if __name__ == "__main__":
+def main():
     App().mainloop()
+
+
+if __name__ == "__main__":
+    main()

@@ -28,7 +28,7 @@ pyinstaller ^
     --windowed ^
     --name DocConsolidator ^
     --clean ^
-    app.py
+    src\docconsolidator\app.py
 
 if errorlevel 1 (
     echo.
